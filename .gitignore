@@ -1,0 +1,3 @@
+proposals/*
+!proposals/.gitkeep
+.DS_Store
