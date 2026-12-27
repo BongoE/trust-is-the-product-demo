@@ -1,0 +1,26 @@
+# Minimal kube-prometheus-stack for a laptop demo: Prometheus + kube-state-metrics.
+grafana:
+  enabled: false
+alertmanager:
+  enabled: false
+nodeExporter:
+  enabled: false
+prometheus-node-exporter:
+  enabled: false
+kubeStateMetrics:
+  enabled: true
+prometheus:
+  prometheusSpec:
+    retention: 2h
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+# The admission webhook pulls a cert-generator image from ghcr.io and adds nothing to this demo.
+prometheusOperator:
+  admissionWebhooks:
+    enabled: false
+  tls:
+    enabled: false
