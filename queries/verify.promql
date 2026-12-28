@@ -1,0 +1,9 @@
+# Run against Prometheus (scripts/verify.sh port-forwards it to localhost:9090).
+# 1. Containers whose last termination was OOMKilled, in the demo namespace
+sum(kube_pod_container_status_last_terminated_reason{namespace="demo", reason="OOMKilled"}) or vector(0)
+# 2. Available replicas of the deployment (should be 2 when fixed)
+kube_deployment_status_replicas_available{namespace="demo", deployment="podinfo"}
+# 3. Pods reporting Ready=true (should be 2 when fixed)
+sum(kube_pod_status_ready{namespace="demo", condition="true"}) or vector(0)
+# 4. Container restarts in the last 10 minutes (should stop growing when fixed)
+sum(increase(kube_pod_container_status_restarts_total{namespace="demo"}[10m])) or vector(0)
