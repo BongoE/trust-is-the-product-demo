@@ -18,6 +18,7 @@ No cloud account, no employer systems.
 
 ```bash
 brew install kind kubectl helm
+chmod +x scripts/*.sh   # the scripts are committed without the executable bit
 ```
 
 ## Ten-minute run
